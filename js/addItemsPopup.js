@@ -118,6 +118,7 @@ function renderMenuForPopup() {
 
 		const grid = document.createElement('div')
 		grid.classList.add('menu-items-grid')
+		grid.dataset.category = category.id
 
 		category.items.forEach(item => {
 			const card = createPopupMenuItemCard(item)
@@ -201,7 +202,7 @@ function createPopupMenuItemCard(item) {
 		btn.textContent = 'Set Price'
 		btn.addEventListener('click', (e) => {
 			e.stopPropagation()
-			showCustomPricePopupForAdd(item.name, imageData)
+			showCustomPricePopupForAdd(item, imageData)
 		})
 		actionsDiv.appendChild(btn)
 	} else if (item.variants) {
@@ -212,7 +213,7 @@ function createPopupMenuItemCard(item) {
 			btn.textContent = `Add ${variant.size}`
 			btn.addEventListener('click', (e) => {
 				e.stopPropagation()
-				addItemToCart(`${item.name} (${variant.size})`, variant.price, imageData)
+				addItemToCart(`${item.name} (${variant.size})`, variant.price, imageData, item.category)
 				card.classList.remove('selected')
 			})
 			actionsDiv.appendChild(btn)
@@ -224,7 +225,7 @@ function createPopupMenuItemCard(item) {
 		btn.textContent = 'Add'
 		btn.addEventListener('click', (e) => {
 			e.stopPropagation()
-			addItemToCart(item.name, item.price, imageData)
+			addItemToCart(item.name, item.price, imageData, item.category)
 			card.classList.remove('selected')
 		})
 		actionsDiv.appendChild(btn)
@@ -244,11 +245,12 @@ function createPopupMenuItemCard(item) {
 /**
  * Add item to the cart (selected items list)
  */
-function addItemToCart(name, price, image) {
+function addItemToCart(name, price, image, category) {
 	addItemsPopupState.selectedItems.push({
 		name,
 		price,
-		image
+		image,
+		category
 	})
 	updateCartDisplay()
 }
@@ -338,8 +340,8 @@ function updateCartDisplay() {
 
 // === Custom price popup functions ===
 
-function showCustomPricePopupForAdd(itemName, imageData) {
-	addItemsPopupState.customPriceItem = { itemName, imageData }
+function showCustomPricePopupForAdd(item, imageData) {
+	addItemsPopupState.customPriceItem = { item, imageData }
 	document.getElementById('add-items-custom-price-input').value = ''
 	document.getElementById('add-items-custom-price-confirm').disabled = true
 	document.getElementById('add-items-custom-price-popup').style.display = 'flex'
@@ -359,8 +361,8 @@ function updateCustomPriceButton() {
 function confirmCustomPrice() {
 	const price = parseInt(document.getElementById('add-items-custom-price-input').value)
 	if (price > 0 && addItemsPopupState.customPriceItem) {
-		const { itemName, imageData } = addItemsPopupState.customPriceItem
-		addItemToCart(itemName, price, imageData)
+		const { item, imageData } = addItemsPopupState.customPriceItem
+		addItemToCart(item.name, price, imageData, item.category)
 		hideCustomPricePopup()
 	}
 }

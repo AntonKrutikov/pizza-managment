@@ -381,9 +381,9 @@ export class AchievementsManager {
   _countPizzas(orders) {
     return orders.reduce((sum, order) => {
       const pizzaItems = order.items.filter(item => {
-        // Check if item is a pizza by image path or category
-        return item.image?.includes('pizza') ||
-               item.category === 'pizza' ||
+        if (item.category) return item.category === 'pizza';
+        const imagePath = typeof item.image === 'string' ? item.image : item.image?.baseImage;
+        return imagePath?.includes('pizza') ||
                this._isPizzaByName(item.name);
       });
       return sum + pizzaItems.length;
@@ -396,9 +396,9 @@ export class AchievementsManager {
   _countQuesadillas(orders) {
     return orders.reduce((sum, order) => {
       const quesadillaItems = order.items.filter(item => {
-        // Check if item is a quesadilla by image path or category
-        return item.image?.includes('quesadilla') ||
-               item.category === 'quesadilla' ||
+        if (item.category) return item.category === 'quesadilla';
+        const imagePath = typeof item.image === 'string' ? item.image : item.image?.baseImage;
+        return imagePath?.includes('quesadilla') ||
                this._isQuesadillaByName(item.name);
       });
       return sum + quesadillaItems.length;

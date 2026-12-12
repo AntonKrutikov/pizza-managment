@@ -1,7 +1,7 @@
 // Pizza Shop POS - Service Worker
 // Enables offline functionality through caching
 
-const CACHE_VERSION = "v15"
+const CACHE_VERSION = "v19"
 const STATIC_CACHE = `pizza-shop-static-${CACHE_VERSION}`
 const DYNAMIC_CACHE = `pizza-shop-dynamic-${CACHE_VERSION}`
 
@@ -17,6 +17,8 @@ const STATIC_ASSETS = [
 	// JS modules
 	"./js/firebase.js",
 	"./js/analytics.js",
+	"./js/achievements.js",
+	"./js/addItemsPopup.js",
 	"./js/orderList.js",
 	"./js/models/Order.js",
 	"./js/repositories/OrderRepository.js",
@@ -42,6 +44,10 @@ const STATIC_ASSETS = [
 	"./images/pizza/hawaiian-ham.png",
 	"./images/pizza/hawaiian-chicken.png",
 	"./images/pizza/custom.png",
+	// Kebab and lasagna images
+	"./images/kebab/chicken.png",
+	"./images/kebab/beef.png",
+	"./images/lasagna/beef.png",
 	// Quesadilla images
 	"./images/quesadilla/cheese.png",
 	"./images/quesadilla/chicken.png",
@@ -51,18 +57,8 @@ const STATIC_ASSETS = [
 	"./images/quesadilla/mushroom.png",
 	"./images/quesadilla/pepperoni.png",
 	"./images/quesadilla/nutella.png",
-	// Icon images
-	"./images/icons/cheese.png",
-	"./images/icons/chicken.png",
-	"./images/icons/beef.png",
-	"./images/icons/spinach.png",
-	"./images/icons/ham.png",
-	"./images/icons/prosciutto.png",
-	"./images/icons/salame.png",
-	"./images/icons/mushroom.png",
-	"./images/icons/nutella.png",
-	"./images/icons/4-cheese.png",
-	"./images/icons/bianca.png",
+	"./images/quesadilla/chicken-spinach.png",
+	"./images/quesadilla/chicken-mushroom.png",
 ]
 
 // Install event - pre-cache static assets

@@ -1,4 +1,11 @@
 // Analytics module for Pizza Shop POS
+const CATEGORY_NAMES = new Map([
+	["pizza", "Pizza"],
+	["quesadilla", "Quesadilla"],
+	["kebab", "Kebab"],
+	["lasagna", "Lasagna"],
+])
+
 export class Analytics {
 	constructor(orderService) {
 		this.orderService = orderService
@@ -100,12 +107,13 @@ export class Analytics {
 					stats.itemsSold++
 					const itemName = item.name.split(" (")[0] // Remove size variant
 
-					// Category breakdown - check image path first, then item name
-					let category = "Other"
-					if (item.image) {
-						if (item.image.includes("pizza")) category = "Pizza"
-						else if (item.image.includes("quesadilla")) category = "Quesadilla"
-					} else {
+					// Fall back to the image or name for older orders.
+					let category = CATEGORY_NAMES.get(item.category)
+					const imagePath = typeof item.image === "string" ? item.image : item.image?.baseImage
+					if (!category && imagePath) {
+						if (imagePath.includes("pizza")) category = "Pizza"
+						else if (imagePath.includes("quesadilla")) category = "Quesadilla"
+					} else if (!category) {
 						// Fallback: detect category from item name for older orders without images
 						const lowerName = itemName.toLowerCase()
 						// Known pizza names
@@ -119,6 +127,7 @@ export class Analytics {
 							category = "Quesadilla"
 						}
 					}
+					category ??= "Other"
 
 					// Track top items with category
 					if (!stats.topItems[itemName]) {

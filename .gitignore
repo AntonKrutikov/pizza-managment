@@ -6,3 +6,6 @@ __pycache__
 
 # Keys
 firebase.service_account.json
+
+#
+backups

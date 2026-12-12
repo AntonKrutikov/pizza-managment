@@ -1457,6 +1457,18 @@ ul#orders-list {
   line-height: 1.2;
 }
 
+.menu-item-card:not(:has(.item-image, .item-image-sidebyside)) {
+  padding-top: 2em;
+}
+
+.menu-items-grid[data-category="kebab-lasagna"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.menu-items-grid[data-category="kebab-lasagna"] .menu-item-card {
+  min-height: 4.5em;
+}
+
 .menu-item-card .item-price {
   position: absolute;
   top: 0.5em;

@@ -135,6 +135,7 @@ async function loadMenu() {
 			// Create items grid for this category
 			const itemsGrid = document.createElement("div")
 			itemsGrid.classList.add("menu-items-grid")
+			itemsGrid.dataset.category = category.id
 
 			category.items.forEach((item) => {
 				const card = createMenuItemCard(item)
@@ -229,7 +230,7 @@ function createMenuItemCard(item) {
 		btn.textContent = "Set Price"
 		btn.addEventListener("click", function (e) {
 			e.stopPropagation()
-			showCustomPricePopup(item.name, imageData, card)
+			showCustomPricePopup(item, imageData, card)
 		})
 		actionsDiv.appendChild(btn)
 	} else if (item.variants) {
@@ -241,7 +242,7 @@ function createMenuItemCard(item) {
 			btn.textContent = `Add ${variant.size}`
 			btn.addEventListener("click", function (e) {
 				e.stopPropagation() // Prevent card click event
-				addItemToOrder(`${item.name} (${variant.size})`, variant.price, imageData)
+				addItemToOrder(`${item.name} (${variant.size})`, variant.price, imageData, item.category)
 				// Deselect card after adding
 				card.classList.remove("selected")
 			})
@@ -255,7 +256,7 @@ function createMenuItemCard(item) {
 		btn.textContent = "Add"
 		btn.addEventListener("click", function (e) {
 			e.stopPropagation() // Prevent card click event
-			addItemToOrder(item.name, item.price, imageData)
+			addItemToOrder(item.name, item.price, imageData, item.category)
 			// Deselect card after adding
 			card.classList.remove("selected")
 		})
@@ -276,11 +277,12 @@ function createMenuItemCard(item) {
 }
 
 // Add item to order (helper function)
-function addItemToOrder(displayName, price, image) {
+function addItemToOrder(displayName, price, image, category) {
 	currentOrderItems.push({
 		name: displayName,
 		price: price,
 		image: image || null,
+		category,
 	})
 
 	updateCurrentOrderDisplay()
@@ -289,9 +291,9 @@ function addItemToOrder(displayName, price, image) {
 }
 
 // Reuse the price keypad when adding a custom menu item.
-function showCustomPricePopup(itemName, itemImage, card) {
+function showCustomPricePopup(item, itemImage, card) {
 	showPriceKeypadPopup("Custom Pizza Price", null, (price) => {
-		addItemToOrder(itemName, price, itemImage)
+		addItemToOrder(item.name, price, itemImage, item.category)
 		card.classList.remove("selected")
 	}, "Add to Order")
 }

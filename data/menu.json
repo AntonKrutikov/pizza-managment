@@ -126,6 +126,33 @@
       ]
     },
     {
+      "id": "kebab-lasagna",
+      "name": "Kebab & Lasagna",
+      "items": [
+        {
+          "id": 28,
+          "name": "Kebab Chicken",
+          "category": "kebab",
+          "image": "images/kebab/chicken.png",
+          "price": 120
+        },
+        {
+          "id": 29,
+          "name": "Kebab Beef",
+          "category": "kebab",
+          "image": "images/kebab/beef.png",
+          "price": 150
+        },
+        {
+          "id": 30,
+          "name": "Lasagna Beef",
+          "category": "lasagna",
+          "image": "images/lasagna/beef.png",
+          "price": 120
+        }
+      ]
+    },
+    {
       "id": "quesadilla",
       "name": "Quesadilla",
       "items": [
@@ -256,6 +283,20 @@
               "price": 150
             }
           ]
+        },
+        {
+          "id": 26,
+          "name": "Chicken + Spinach",
+          "category": "quesadilla",
+          "price": 100,
+          "image": "images/quesadilla/chicken-spinach.png"
+        },
+        {
+          "id": 27,
+          "name": "Chicken + Mushrooms",
+          "category": "quesadilla",
+          "price": 100,
+          "image": "images/quesadilla/chicken-mushroom.png"
         }
       ]
     }
